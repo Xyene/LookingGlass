@@ -255,6 +255,9 @@ static bool egl_filterAnime4KDeblurInit(EGL_Filter ** filter)
   u[1].type = EGL_UNIFORM_TYPE_1I;
   u[1].location = egl_shaderGetUniform(this->conv_pass[9], "mmKernel");
 	u[1].i[0] = 1;
+  u[2].type = EGL_UNIFORM_TYPE_1I;
+  u[2].location = egl_shaderGetUniform(this->conv_pass[9], "luman0");
+	u[2].i[0] = 2;
 	}
 
 	// TODO: error check
@@ -268,8 +271,8 @@ static bool egl_filterAnime4KDeblurInit(EGL_Filter ** filter)
 
   glGenSamplers(5, this->sampler);
 	for (int i = 0; i < 5; i++) {
-		glSamplerParameteri(this->sampler[i], GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-		glSamplerParameteri(this->sampler[i], GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		glSamplerParameteri(this->sampler[i], GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+		glSamplerParameteri(this->sampler[i], GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 		glSamplerParameteri(this->sampler[i], GL_TEXTURE_WRAP_S    , GL_CLAMP_TO_EDGE);
 		glSamplerParameteri(this->sampler[i], GL_TEXTURE_WRAP_T    , GL_CLAMP_TO_EDGE);
 	}
@@ -339,14 +342,15 @@ static bool egl_filterAnime4KDeblurSetup(EGL_Filter * filter,
       width == this->inWidth && height == this->inHeight)
     return true;
 
+	DEBUG_WARN("input %dx%d", width, height);
 	// TODO: error check
-	egl_framebufferSetup(this->luman0Fb, pixFmt, this->width, this->height);
-	egl_framebufferSetup(this->luman1Fb, pixFmt, this->width, this->height);
-	egl_framebufferSetup(this->luman2Fb, pixFmt, this->width, this->height);
-	egl_framebufferSetup(this->luman3Fb, pixFmt, this->width, this->height);
-	egl_framebufferSetup(this->luman4Fb, pixFmt, this->width, this->height);
-	egl_framebufferSetup(this->luman5Fb, pixFmt, this->width, this->height);
-	egl_framebufferSetup(this->mmKernelFb, pixFmt, this->width, this->height);
+	egl_framebufferSetup(this->luman0Fb, pixFmt, width, height);
+	egl_framebufferSetup(this->luman1Fb, pixFmt, width, height);
+	egl_framebufferSetup(this->luman2Fb, pixFmt, width, height);
+	egl_framebufferSetup(this->luman3Fb, pixFmt, width, height);
+	egl_framebufferSetup(this->luman4Fb, pixFmt, width, height);
+	egl_framebufferSetup(this->luman5Fb, pixFmt, width, height);
+	egl_framebufferSetup(this->mmKernelFb, pixFmt, width, height);
 
   this->inWidth     = width;
   this->inHeight    = height;
@@ -371,7 +375,6 @@ static bool egl_filterAnime4KDeblurPrepare(EGL_Filter * filter)
 {
   EGL_FilterAnime4KDeblur * this = UPCAST(EGL_FilterAnime4KDeblur, filter);
 
-	DEBUG_WARN("prepare");
   if (!this->enable || !this->active)
     return false;
 
@@ -387,7 +390,7 @@ static bool egl_filterAnime4KDeblurPrepare(EGL_Filter * filter)
   egl_shaderSetUniforms(this->conv_pass[6], this->pass_uniforms[6], 5);
   egl_shaderSetUniforms(this->conv_pass[7], this->pass_uniforms[7], 1);
   egl_shaderSetUniforms(this->conv_pass[8], this->pass_uniforms[8], 1);
-  egl_shaderSetUniforms(this->conv_pass[9], this->pass_uniforms[9], 2);
+  egl_shaderSetUniforms(this->conv_pass[9], this->pass_uniforms[9], 3);
 
 	this->prepared = true;
 
@@ -397,7 +400,6 @@ static bool egl_filterAnime4KDeblurPrepare(EGL_Filter * filter)
 static GLuint egl_filterAnime4KDeblurRun(EGL_Filter * filter, EGL_Model * model,
     GLuint texture)
 {
-	DEBUG_WARN("pass");
   EGL_FilterAnime4KDeblur * this = UPCAST(EGL_FilterAnime4KDeblur, filter);
 
 	// Anime4K-v3.1-Deblur-CNN(M)-Conv-4x3x3x1
@@ -493,17 +495,21 @@ static GLuint egl_filterAnime4KDeblurRun(EGL_Filter * filter, EGL_Model * model,
   egl_modelRender(model);
 
 	// Anime4K-v3.1-Deblur-CNN(M)
-  egl_framebufferBind(this->luman0Fb);
+	// TODO luman1 is a hack
+  egl_framebufferBind(this->luman1Fb);
   glActiveTexture(GL_TEXTURE0);
   glBindTexture(GL_TEXTURE_2D, texture);
   glBindSampler(0, this->sampler[0]);
   glActiveTexture(GL_TEXTURE1);
   glBindTexture(GL_TEXTURE_2D, mmKernel);
   glBindSampler(1, this->sampler[1]);
+  glActiveTexture(GL_TEXTURE2);
+  glBindTexture(GL_TEXTURE_2D, luman0);
+  glBindSampler(2, this->sampler[2]);
   egl_shaderUse(this->conv_pass[9]);
   egl_modelRender(model);
 
-	return luman0;
+	return luman1;
 }
 
 EGL_FilterOps egl_filterAnime4KDeblurOps =
