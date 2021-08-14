@@ -23,3 +23,4 @@
 extern EGL_FilterOps egl_filterDownscaleOps;
 extern EGL_FilterOps egl_filterFFXCASOps;
 extern EGL_FilterOps egl_filterFFXFSR1Ops;
+extern EGL_FilterOps egl_filterAnime4KDeblurOps;

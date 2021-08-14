@@ -66,6 +66,17 @@ build_shaders(
 	shader/downscale.frag
 	shader/downscale_lanczos2.frag
 	shader/downscale_linear.frag
+
+	shader/anime4k_conv_pass_0.frag
+	shader/anime4k_conv_pass_1.frag
+	shader/anime4k_conv_pass_2.frag
+	shader/anime4k_conv_pass_3.frag
+	shader/anime4k_conv_pass_4.frag
+	shader/anime4k_conv_pass_5.frag
+	shader/anime4k_conv_pass_6.frag
+	shader/anime4k_conv_pass_7.frag
+	shader/anime4k_conv_pass_8.frag
+	shader/anime4k_conv_pass_9.frag
 )
 
 make_defines(
@@ -95,6 +106,7 @@ add_library(renderer_EGL STATIC
 	filter_ffx_cas.c
 	filter_ffx_fsr1.c
 	filter_downscale.c
+	filter_anime4k_deblur.c
 	${EGL_SHADER_OBJS}
 	"${CMAKE_CURRENT_BINARY_DIR}/shader/desktop_rgb.def.h"
 	${PROJECT_TOP}/repos/cimgui/imgui/backends/imgui_impl_opengl3.cpp
