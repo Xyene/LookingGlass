@@ -178,7 +178,7 @@ static bool egl_filterAnime4KDeblurInit(EGL_Filter ** filter)
     goto error_rcas;
   }
 
-  this->enable = true;
+//  this->enable = true;
 
 	{
 	EGL_Uniform * u = this->pass_uniforms[0];
@@ -234,6 +234,7 @@ static bool egl_filterAnime4KDeblurInit(EGL_Filter ** filter)
   u[4].type = EGL_UNIFORM_TYPE_1I;
   u[4].location = egl_shaderGetUniform(this->conv_pass[6], "luman5");
 	u[4].i[0] = 4;
+	DEBUG_WARN("aaaa %d %d", u[1].i[0], u[2].i[0]);
 	}
 	{
 	EGL_Uniform * u = this->pass_uniforms[7];
@@ -342,7 +343,7 @@ static bool egl_filterAnime4KDeblurSetup(EGL_Filter * filter,
       width == this->inWidth && height == this->inHeight)
     return true;
 
-	DEBUG_WARN("input %dx%d", width, height);
+	DEBUG_WARN("input %dx%d to %dx%d", width, height, this->width, this->height);
 	// TODO: error check
 	egl_framebufferSetup(this->luman0Fb, pixFmt, width, height);
 	egl_framebufferSetup(this->luman1Fb, pixFmt, width, height);
@@ -475,6 +476,8 @@ static GLuint egl_filterAnime4KDeblurRun(EGL_Filter * filter, EGL_Model * model,
   glBindSampler(4, this->sampler[4]);
   egl_shaderUse(this->conv_pass[6]);
   egl_modelRender(model);
+
+	if(true) return luman0;
 
   // Anime4K-v3.1-Deblur-CNN(M)-Kernel(X)
 	// TODO components=2?

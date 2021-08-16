@@ -8,17 +8,17 @@ uniform sampler2D native;
 
 void main()
 {
-	ivec2 dp = ivec2(1, 1);
-  ivec2 HOOKED_pos = ivec2(vec2(textureSize(native, 0)) * fragCoord);
-	float a = texelFetch(native, (HOOKED_pos + ivec2(-dp.x, -dp.y)), 0).x;
-	float b = texelFetch(native, (HOOKED_pos + ivec2(-dp.x, 0)), 0).x;
-	float c = texelFetch(native, (HOOKED_pos + ivec2(-dp.x, dp.y)), 0).x;
-	float d = texelFetch(native, (HOOKED_pos + ivec2(0, -dp.y)), 0).x;
-	float e = texelFetch(native, (HOOKED_pos + ivec2(0, 0)), 0).x;
-	float f = texelFetch(native, (HOOKED_pos + ivec2(0, dp.y)), 0).x;
-	float g = texelFetch(native, (HOOKED_pos + ivec2(dp.x, -dp.y)), 0).x;
-	float h = texelFetch(native, (HOOKED_pos + ivec2(dp.x, 0)), 0).x;
-	float i = texelFetch(native, (HOOKED_pos + ivec2(dp.x, dp.y)), 0).x;
+	vec2 dp = vec2(1) / vec2(textureSize(native, 0));
+  vec2 HOOKED_pos = fragCoord;
+	float a = texture(native, (HOOKED_pos + vec2(-dp.x, -dp.y))).x;
+	float b = texture(native, (HOOKED_pos + vec2(-dp.x, 0))).x;
+	float c = texture(native, (HOOKED_pos + vec2(-dp.x, dp.y))).x;
+	float d = texture(native, (HOOKED_pos + vec2(0, -dp.y))).x;
+	float e = texture(native, (HOOKED_pos + vec2(0, 0))).x;
+	float f = texture(native, (HOOKED_pos + vec2(0, dp.y))).x;
+	float g = texture(native, (HOOKED_pos + vec2(dp.x, -dp.y))).x;
+	float h = texture(native, (HOOKED_pos + vec2(dp.x, 0))).x;
+	float i = texture(native, (HOOKED_pos + vec2(dp.x, dp.y))).x;
 
 	float s = -0.09440448*a + 0.49120164*b + -0.022703001*c + -0.016553257*d + 0.6272513*e + -0.97632706*f + 0.10815585*g + -0.21898738*h + 0.09604159*i;
 	float o = s+0.00028890301;
