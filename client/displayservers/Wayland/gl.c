@@ -23,14 +23,57 @@
 #include <stdbool.h>
 #include <string.h>
 
-#include <EGL/egl.h>
 #include <wayland-client.h>
 
 #include "app.h"
 #include "common/debug.h"
 #include "util.h"
 
+#include <vulkan/vulkan.h>
+#include <vulkan/vulkan_wayland.h>
+
+static void waylandVkCreateInstance(VkInstance *instance) {
+  VkApplicationInfo appInfo = {
+		.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO,
+		.pApplicationName = "Hello Triangle",
+		.applicationVersion = VK_MAKE_VERSION(1, 0, 0),
+		.pEngineName = "No Engine",
+		.engineVersion = VK_MAKE_VERSION(1, 0, 0),
+		.apiVersion = VK_API_VERSION_1_0,
+		.pNext = NULL,
+	};
+
+  VkInstanceCreateInfo createInfo = {
+		.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,
+		.pApplicationInfo = &appInfo,
+		.enabledExtensionCount = 2,
+		.ppEnabledExtensionNames = (const char*[]) {
+			VK_KHR_SURFACE_EXTENSION_NAME,
+			VK_KHR_WAYLAND_SURFACE_EXTENSION_NAME,
+		},
+	};
+
+  if (vkCreateInstance(&createInfo, NULL, instance) != VK_SUCCESS) {
+    DEBUG_FATAL("failed to create instance!");
+  }
+}
+
+void waylandVkInit(VkInstance *instance, VkSurfaceKHR *surface)
+{
+	waylandVkCreateInstance(instance);
+
+	VkWaylandSurfaceCreateInfoKHR surfaceCreateInfo = {
+		.sType = VK_STRUCTURE_TYPE_WAYLAND_SURFACE_CREATE_INFO_KHR,
+		.display = wlWm.display,
+		.surface = wlWm.surface,
+	};
+
+	int err = vkCreateWaylandSurfaceKHR(*instance, &surfaceCreateInfo, NULL, surface);
+	DEBUG_WARN("vkInit %d %p %p", err, wlWm.display, wlWm.surface);
+}
+
 #if defined(ENABLE_EGL) || defined(ENABLE_OPENGL)
+#include <EGL/egl.h>
 #include "egl_dynprocs.h"
 #include "eglutil.h"
 

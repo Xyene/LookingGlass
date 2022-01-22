@@ -33,6 +33,9 @@ add_feature_info(ENABLE_OPENGL ENABLE_OPENGL "Legacy OpenGL renderer.")
 option(ENABLE_EGL    "Enable the EGL renderer"          ON)
 add_feature_info(ENABLE_EGL ENABLE_EGL "EGL renderer.")
 
+option(ENABLE_VULKAN    "Enable the Vulkan renderer"    ON)
+add_feature_info(ENABLE_VULKAN ENABLE_VULKAN "Vulkan renderer.")
+
 option(ENABLE_BACKTRACE "Enable backtrace support on crash" ON)
 add_feature_info(ENABLE_BACKTRACE ENABLE_BACKTRACE "Backtrace support.")
 
@@ -67,7 +70,6 @@ add_compile_options(
   "-Wno-sign-compare"
   "-Wno-unused-parameter"
   "$<$<C_COMPILER_ID:GNU>:-Wimplicit-fallthrough=2>"
-  "-Werror"
   "-Wfatal-errors"
   "-ffast-math"
   "-fdata-sections"

@@ -580,6 +580,10 @@ bool app_getProp(LG_DSProperty prop, void * ret)
   return g_state.ds->getProp(prop, ret);
 }
 
+void app_vkInit(VkInstance *instance, VkSurfaceKHR *surface) {
+	return g_state.ds->vkInit(instance, surface);
+}
+
 #ifdef ENABLE_EGL
 EGLDisplay app_getEGLDisplay(void)
 {

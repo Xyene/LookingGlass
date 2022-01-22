@@ -26,6 +26,8 @@
 #include "common/types.h"
 #include "common/debug.h"
 
+#include <vulkan/vulkan.h>
+
 typedef enum LG_ClipboardData
 {
   LG_CLIPBOARD_DATA_TEXT = 0,
@@ -137,6 +139,8 @@ struct LG_DisplayServerOps
    * of `ret` must not be altered.
    */
   bool (*getProp)(LG_DSProperty prop, void * ret);
+
+	void (*vkInit)(VkInstance *, VkSurfaceKHR *);
 
 #ifdef ENABLE_EGL
   /* EGL support */

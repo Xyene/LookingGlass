@@ -68,7 +68,7 @@ static void xdgToplevelConfigure(void * data, struct xdg_toplevel * xdgToplevel,
   wlWm.width = width;
   wlWm.height = height;
   wlWm.fullscreen = false;
-
+	DEBUG_WARN("wtf %dx%d", width, height);
   enum xdg_toplevel_state * state;
   wl_array_for_each(state, states)
   {
@@ -129,6 +129,7 @@ bool waylandShellInit(const char * title, bool fullscreen, bool maximize, bool b
 
 void waylandShellAckConfigureIfNeeded(void)
 {
+	wl_surface_commit(wlWm.surface);
   if (wlWm.resizeSerial)
   {
     xdg_surface_ack_configure(wlWm.xdgSurface, wlWm.resizeSerial);

@@ -160,6 +160,8 @@ struct LG_DisplayServerOps LGDS_Wayland =
   .free                = waylandFree,
   .getProp             = waylandGetProp,
 
+	.vkInit              = waylandVkInit,
+
 #ifdef ENABLE_EGL
   .getEGLDisplay       = waylandGetEGLDisplay,
   .getEGLNativeWindow  = waylandGetEGLNativeWindow,

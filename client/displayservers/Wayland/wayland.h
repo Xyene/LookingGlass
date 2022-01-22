@@ -244,6 +244,8 @@ void waylandCursorFree(void);
 void waylandSetPointer(LG_DSPointer pointer);
 void waylandCursorScaleChange(void);
 
+void waylandVkInit(VkInstance *, VkSurfaceKHR *);
+
 // gl module
 #if defined(ENABLE_EGL) || defined(ENABLE_OPENGL)
 bool waylandEGLInit(int w, int h);
