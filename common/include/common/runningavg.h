@@ -25,5 +25,4 @@ typedef struct RunningAvg * RunningAvg;
 RunningAvg runningavg_new(int length);
 void runningavg_free(RunningAvg * ra);
 void runningavg_push(RunningAvg ra, int64_t value);
-void runningavg_reset(RunningAvg ra);
 double runningavg_calc(RunningAvg ra);

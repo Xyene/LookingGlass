@@ -37,18 +37,12 @@ bool rectsBufferToFramebuffer(const KVMFRFrameDamageRect * rects, int count,
   int bpp, KVMFRFrameBuffer * frame, int dstPitch, int height,
   const uint8_t * src, int srcPitch);
 
-bool rectsFramebufferToBuffer(const KVMFRFrameDamageRect * rects, int count,
-  int bpp,
-  uint8_t * dst, int dstPitch, int height,
-  const KVMFRFrameBuffer * frame, int srcPitch);
-
-/* As above, accumulating producer wait time in nanoseconds. */
+/* Copy framebuffer damage, accumulating producer wait time in nanoseconds. */
 bool rectsFramebufferToBufferTimed(const KVMFRFrameDamageRect * rects,
   int count, int bpp,
   uint8_t * dst, int dstPitch, int height,
   const KVMFRFrameBuffer * frame, int srcPitch, uint64_t * waitTimeNs);
 
 int rectsMergeOverlapping(KVMFRFrameDamageRect * rects, int count);
-int rectsRejectContained(KVMFRFrameDamageRect * rects, int count);
 
 #endif

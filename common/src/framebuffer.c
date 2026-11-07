@@ -119,12 +119,6 @@ static bool framebuffer_read_linear_timed(const KVMFRFrameBuffer * frame,
   return true;
 }
 
-bool framebuffer_read_linear(const KVMFRFrameBuffer * frame,
-    void * restrict dst, size_t size)
-{
-  return framebuffer_read_linear_timed(frame, dst, size, NULL);
-}
-
 bool framebuffer_read_timed(const KVMFRFrameBuffer * frame,
     void * restrict dst,
     size_t dstpitch, size_t height, size_t width, size_t bpp, size_t pitch,

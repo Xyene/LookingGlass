@@ -671,11 +671,6 @@ const char * os_getDataPath(void)
   return path;
 }
 
-HWND os_getMessageWnd(void)
-{
-  return app.messageWnd;
-}
-
 bool os_getAndClearPendingActivationRequest(void)
 {
   return atomic_exchange(&app.hasPendingActivationRequest, false);

@@ -141,16 +141,6 @@ void app_mouseTrace(const char * file, unsigned int line,
   funlockfile(stderr);
 }
 
-bool app_isCaptureOnlyMode(void)
-{
-  return g_params.captureInputOnly;
-}
-
-bool app_isFormatValid(void)
-{
-  return g_state.formatValid;
-}
-
 bool app_isOverlayMode(void)
 {
   if (g_state.overlayInput)
@@ -1275,21 +1265,6 @@ bool app_guestIsLinux(void)
 bool app_guestIsWindows(void)
 {
   return g_state.guestOS == LG_TRANSPORT_OS_WINDOWS;
-}
-
-bool app_guestIsOSX(void)
-{
-  return g_state.guestOS == LG_TRANSPORT_OS_OSX;
-}
-
-bool app_guestIsBSD(void)
-{
-  return g_state.guestOS == LG_TRANSPORT_OS_BSD;
-}
-
-bool app_guestIsOther(void)
-{
-  return g_state.guestOS == LG_TRANSPORT_OS_OTHER;
 }
 
 void app_stopVideo(bool stop)

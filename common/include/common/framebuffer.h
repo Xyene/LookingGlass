@@ -45,12 +45,6 @@ bool framebuffer_wait_timed(const KVMFRFrameBuffer * frame, size_t size,
     uint64_t * waitTimeNs);
 
 /**
- * Read `size` bytes from the KVMFRFrame into the dst buffer
- */
-bool framebuffer_read_linear(const KVMFRFrameBuffer * frame,
-    void * restrict dst, size_t size);
-
-/**
  * Read data from the KVMFRFrame into the dst buffer
  */
 bool framebuffer_read(const KVMFRFrameBuffer * frame, void * dst,

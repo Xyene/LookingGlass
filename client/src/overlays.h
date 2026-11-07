@@ -110,8 +110,6 @@ GraphHandle overlayGraph_registerFrameTiming(const char * name,
     RingBuffer buffer);
 void overlayGraph_unregister(GraphHandle handle);
 void overlayGraph_setCompact(GraphHandle handle, bool compact);
-void overlayGraph_iterate(void (*callback)(GraphHandle handle, const char * name,
-    bool * enabled, void * udata), void * udata);
 void overlayGraph_invalidate(GraphHandle handle);
 
 void overlayConfig_register(const char * title,

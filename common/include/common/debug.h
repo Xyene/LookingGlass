@@ -87,9 +87,6 @@ void debug_warn(const char * file, unsigned int line, const char * function,
 void debug_error(const char * file, unsigned int line, const char * function,
     const char * format, ...) __attribute__((format (printf, 4, 5)));
 
-void debug_trace(const char * file, unsigned int line, const char * function,
-    const char * format, ...) __attribute__((format (printf, 4, 5)));
-
 #define STRIPPATH(s) ( \
   sizeof(s) >  2 && (s)[sizeof(s)- 3] == DIRECTORY_SEPARATOR ? (s) + sizeof(s) -  2 : \
   sizeof(s) >  3 && (s)[sizeof(s)- 4] == DIRECTORY_SEPARATOR ? (s) + sizeof(s) -  3 : \

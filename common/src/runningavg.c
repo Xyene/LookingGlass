@@ -64,13 +64,6 @@ void runningavg_push(RunningAvg ra, int64_t value)
     ra->pos = 0;
 }
 
-void runningavg_reset(RunningAvg ra)
-{
-  ra->samples = 0;
-  ra->pos     = 0;
-  ra->value   = 0;
-}
-
 double runningavg_calc(RunningAvg ra)
 {
   return (double)ra->value / ra->samples;

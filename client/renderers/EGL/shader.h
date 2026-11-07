@@ -79,10 +79,6 @@ EGL_ShaderDefine;
 bool egl_shaderInit(EGL_Shader ** shader);
 void egl_shaderFree(EGL_Shader ** shader);
 
-bool egl_shaderLoad(EGL_Shader * shader, const char * vertex_file,
-    const char * fragment_file, bool useDMA,
-    const EGL_ShaderDefine * defines);
-
 bool egl_shaderCompile(EGL_Shader * shader, const char * vertex_code,
     size_t vertex_size, const char * fragment_code, size_t fragment_size,
     bool useDMA, const EGL_ShaderDefine * defines);
@@ -103,8 +99,6 @@ bool egl_uniform4f (EGL_Uniform * uniform, GLfloat x, GLfloat y, GLfloat z,
     GLfloat w);
 bool egl_uniform1i (EGL_Uniform * uniform, GLint x);
 bool egl_uniform1ui(EGL_Uniform * uniform, GLuint x);
-bool egl_uniform4ui(EGL_Uniform * uniform, GLuint x, GLuint y, GLuint z,
-    GLuint w);
 
 bool egl_uniform4uiv(EGL_Uniform * uniform, GLsizei count,
     const GLuint * value);

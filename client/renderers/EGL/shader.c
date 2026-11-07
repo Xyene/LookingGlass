@@ -22,7 +22,6 @@
 #include "state.h"
 #include "common/debug.h"
 #include "common/stringutils.h"
-#include "util.h"
 
 #include <stdint.h>
 #include <stdlib.h>
@@ -96,39 +95,6 @@ void egl_shaderFree(EGL_Shader ** shader)
 
   free(this);
   *shader = NULL;
-}
-
-bool egl_shaderLoad(EGL_Shader * this,
-    const char * vertex_file, const char * fragment_file, bool useDMA,
-    const EGL_ShaderDefine * defines)
-{
-  char   * vertex_code, * fragment_code;
-  size_t   vertex_size,   fragment_size;
-
-  if (!util_fileGetContents(vertex_file, &vertex_code, &vertex_size))
-  {
-    DEBUG_ERROR("Failed to read vertex shader");
-    return false;
-  }
-
-  DEBUG_INFO("Loaded vertex shader: %s", vertex_file);
-
-  if (!util_fileGetContents(fragment_file, &fragment_code, &fragment_size))
-  {
-    DEBUG_ERROR("Failed to read fragment shader");
-    free(vertex_code);
-    return false;
-  }
-
-  DEBUG_INFO("Loaded fragment shader: %s", fragment_file);
-
-  bool ret = egl_shaderCompile(this,
-      vertex_code, vertex_size, fragment_code, fragment_size,
-      useDMA, defines);
-
-  free(vertex_code);
-  free(fragment_code);
-  return ret;
 }
 
 static void uniformMarkDirty(EGL_Uniform * uniform)
@@ -604,13 +570,6 @@ bool egl_uniform1i(EGL_Uniform * uniform, GLint x)
 bool egl_uniform1ui(EGL_Uniform * uniform, GLuint x)
 {
   return egl_uniformSet(uniform, EGL_UNIFORM_TYPE_1UI, 1, GL_FALSE, &x);
-}
-
-bool egl_uniform4ui(EGL_Uniform * uniform, GLuint x, GLuint y, GLuint z,
-    GLuint w)
-{
-  const GLuint value[] = { x, y, z, w };
-  return egl_uniformSet(uniform, EGL_UNIFORM_TYPE_4UI, 1, GL_FALSE, value);
 }
 
 bool egl_uniform4uiv(EGL_Uniform * uniform, GLsizei count,

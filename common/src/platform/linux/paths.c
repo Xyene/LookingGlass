@@ -29,7 +29,6 @@
 #include <unistd.h>
 
 static char configDir[PATH_MAX];
-static char dataDir[PATH_MAX];
 
 static void ensureDir(char * path, mode_t mode)
 {
@@ -70,21 +69,10 @@ void lgPathsInit(const char * appName)
   else
     snprintf(configDir, sizeof(configDir), "%s/.config/%s", home, appName);
 
-  if ((dir = getenv("XDG_DATA_HOME")) != NULL)
-    snprintf(dataDir, sizeof(configDir), "%s/%s", dir, appName);
-  else
-    snprintf(dataDir, sizeof(configDir), "%s/.local/share/%s", home, appName);
-
   ensureDir(configDir, S_IRWXU);
-  ensureDir(dataDir,   S_IRWXU);
 }
 
 const char * lgConfigDir(void)
 {
   return configDir;
-}
-
-const char * lgDataDir(void)
-{
-  return dataDir;
 }

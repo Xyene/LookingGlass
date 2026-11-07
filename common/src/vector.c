@@ -25,28 +25,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-Vector * vector_alloc(size_t itemSize, size_t capacity)
-{
-  Vector * vector = malloc(sizeof(Vector));
-  if (!vector)
-    return NULL;
-
-  if (!vector_create(vector, itemSize, capacity))
-  {
-    free(vector);
-    return NULL;
-  }
-  return vector;
-}
-
-void vector_free(Vector * vector)
-{
-  if (!vector)
-    return;
-  vector_destroy(vector);
-  free(vector);
-}
-
 bool vector_create(Vector * vector, size_t itemSize, size_t capacity)
 {
   vector->itemSize = itemSize;
@@ -94,12 +72,6 @@ void * vector_push(Vector * vector, void * item)
     memcpy(ptr, item, vector->itemSize);
   ++vector->size;
   return ptr;
-}
-
-void vector_pop(Vector * vector)
-{
-  DEBUG_ASSERT(vector->size > 0 && "Attempting to pop from empty vector!");
-  --vector->size;
 }
 
 void vector_remove(Vector * vector, size_t index)

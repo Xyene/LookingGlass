@@ -104,34 +104,10 @@ bool ll_shift_nl(struct ll * list, void ** data)
   return true;
 }
 
-bool ll_peek_head(struct ll * list, void ** data)
-{
-  LG_LOCK(list->lock);
-  bool result = ll_peek_head_nl(list, data);
-  LG_UNLOCK(list->lock);
-  return result;
-}
-
 bool ll_peek_head_nl(struct ll * list, void ** data)
 {
   if (!list->head)
     return false;
   *data = list->head->data;
-  return true;
-}
-
-bool ll_peek_tail(struct ll * list, void ** data)
-{
-  LG_LOCK(list->lock);
-  bool result = ll_peek_tail_nl(list, data);
-  LG_UNLOCK(list->lock);
-  return result;
-}
-
-bool ll_peek_tail_nl(struct ll * list, void ** data)
-{
-  if (!list->tail)
-    return false;
-  *data = list->tail->data;
   return true;
 }

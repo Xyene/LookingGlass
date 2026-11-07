@@ -320,11 +320,6 @@ void lgUsbRedir_setPlugged(LG_USBRedir * usbredir, bool plugged)
       memory_order_release);
 }
 
-bool lgUsbRedir_available(const LG_USBRedir * usbredir)
-{
-  return atomic_load_explicit(&usbredir->available, memory_order_acquire);
-}
-
 bool lgUsbRedir_disconnectPending(const LG_USBRedir * usbredir)
 {
   return usbredir->disconnectPending;

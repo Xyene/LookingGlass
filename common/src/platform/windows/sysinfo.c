@@ -20,12 +20,6 @@
 
 #include <windows.h>
 
-int sysinfo_gfx_max_multisample(void)
-{
-  //FIXME: Implement this
-  return 4;
-}
-
 long sysinfo_getPageSize(void)
 {
   SYSTEM_INFO si;

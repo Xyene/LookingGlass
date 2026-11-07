@@ -31,10 +31,6 @@ typedef struct Vector
 }
 Vector;
 
-// Dynamically allocates the vector
-Vector * vector_alloc(size_t itemSize, size_t capacity);
-void vector_free(Vector * vector);
-
 // Uses existing vector, but dynamically allocates storage
 bool vector_create(Vector * vector, size_t itemSize, size_t capacity);
 void vector_destroy(Vector * vector);
@@ -44,18 +40,12 @@ inline static size_t vector_size(Vector * vector)
   return vector->size;
 }
 
-inline static size_t vector_capacity(Vector * vector)
-{
-  return vector->capacity;
-}
-
 inline static void * vector_data(Vector * vector)
 {
   return vector->data;
 }
 
 void * vector_push(Vector * vector, void * item);
-void vector_pop(Vector * vector);
 void vector_remove(Vector * vector, size_t index);
 void vector_at(Vector * vector, size_t index, void * data);
 void * vector_ptrTo(Vector * vector, size_t index);

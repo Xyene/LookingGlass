@@ -40,10 +40,6 @@ struct EGL_EffectPass
 
   GLenum minFilter;
   GLenum magFilter;
-  GLenum wrapS;
-  GLenum wrapT;
-
-  bool enabled;
   bool configured;
   enum EGL_PixelFormat pixFmt;
   unsigned int width;
@@ -135,10 +131,6 @@ bool egl_effectAddPass(EGL_Effect * effect, EGL_Shader * shader,
   glSamplerParameteri(pass->sampler, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
   pass->minFilter = GL_LINEAR;
   pass->magFilter = GL_LINEAR;
-  pass->wrapS = GL_CLAMP_TO_EDGE;
-  pass->wrapT = GL_CLAMP_TO_EDGE;
-
-  pass->enabled = true;
   egl_effectPassSetShader(pass, shader);
 
   if (effect->passesTail)
@@ -150,11 +142,6 @@ bool egl_effectAddPass(EGL_Effect * effect, EGL_Shader * shader,
   if (result)
     *result = pass;
   return true;
-}
-
-void egl_effectPassSetEnabled(EGL_EffectPass * pass, bool enabled)
-{
-  pass->enabled = enabled;
 }
 
 void egl_effectPassSetFilter(EGL_EffectPass * pass, GLenum minFilter,
@@ -170,21 +157,6 @@ void egl_effectPassSetFilter(EGL_EffectPass * pass, GLenum minFilter,
   {
     glSamplerParameteri(pass->sampler, GL_TEXTURE_MAG_FILTER, magFilter);
     pass->magFilter = magFilter;
-  }
-}
-
-void egl_effectPassSetWrap(EGL_EffectPass * pass, GLenum wrapS, GLenum wrapT)
-{
-  if (pass->wrapS != wrapS)
-  {
-    glSamplerParameteri(pass->sampler, GL_TEXTURE_WRAP_S, wrapS);
-    pass->wrapS = wrapS;
-  }
-
-  if (pass->wrapT != wrapT)
-  {
-    glSamplerParameteri(pass->sampler, GL_TEXTURE_WRAP_T, wrapT);
-    pass->wrapT = wrapT;
   }
 }
 
@@ -239,9 +211,6 @@ EGL_Texture * egl_effectRun(EGL_Effect * effect, EGL_FilterRects * rects,
 {
   for(EGL_EffectPass * pass = effect->passes; pass; pass = pass->next)
   {
-    if (!pass->enabled)
-      continue;
-
     texture = egl_effectPassRun(pass, rects, &texture, 1);
     if (!texture)
       return NULL;

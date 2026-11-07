@@ -641,16 +641,6 @@ void overlayGraph_setCompact(GraphHandle handle, bool compact)
     handle->compact = compact;
 }
 
-void overlayGraph_iterate(void (*callback)(GraphHandle handle, const char * name,
-      bool * enabled, void * udata), void * udata)
-{
-  GraphHandle graph;
-  ll_lock(gs.graphs);
-  ll_forEachNL(gs.graphs, item, graph)
-    callback(graph, graph->name, &graph->enabled, udata);
-  ll_unlock(gs.graphs);
-}
-
 void overlayGraph_invalidate(GraphHandle handle)
 {
   if (!gs.show)

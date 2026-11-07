@@ -23,6 +23,5 @@
 
 void lgPathsInit(const char * appName);
 const char * lgConfigDir(void);
-const char * lgDataDir(void);
 
 #endif

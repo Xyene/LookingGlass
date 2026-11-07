@@ -50,11 +50,6 @@ public:
     move(child, scale(x), scale(y), scale(cx), scale(cy));
   }
 
-  void pinTopRight(HWND child, int x, int y, int cx, int cy)
-  {
-    move(child, scale(x), scale(y), width - scale(cx), scale(cy));
-  }
-
   void pinTopLeftRight(HWND child, int x, int y, int rx, int cy)
   {
     move(child, scale(x), scale(y), width - scale(rx + x), scale(cy));

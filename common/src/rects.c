@@ -62,16 +62,6 @@ inline static bool rectIntersects(const KVMFRFrameDamageRect * r1,
     r2->y > r1->y + r1->height);
 }
 
-inline static bool rectContains(const KVMFRFrameDamageRect * r1,
-    const KVMFRFrameDamageRect * r2)
-{
-  return !(
-    r2->x              < r1->x              ||
-    r2->x + r2->width  > r1->x + r1->width  ||
-    r2->y              < r1->y              ||
-    r2->y + r2->height > r1->y + r1->height);
-}
-
 inline static int removeRects(KVMFRFrameDamageRect * rects, int count,
     bool removed[])
 {
@@ -310,15 +300,6 @@ bool rectsFramebufferToBufferTimed(const KVMFRFrameDamageRect * rects,
   return true;
 }
 
-bool rectsFramebufferToBuffer(const KVMFRFrameDamageRect * rects,
-  int count, int bpp,
-  uint8_t * dst, int dstPitch, int height,
-  const KVMFRFrameBuffer * frame, int srcPitch)
-{
-  return rectsFramebufferToBufferTimed(rects, count, bpp, dst, dstPitch,
-      height, frame, srcPitch, NULL);
-}
-
 int rectsMergeOverlapping(KVMFRFrameDamageRect * rects, int count)
 {
   if (count == 0)
@@ -358,28 +339,6 @@ int rectsMergeOverlapping(KVMFRFrameDamageRect * rects, int count)
     }
   }
   while (changed);
-
-  return removeRects(rects, count, removed);
-}
-
-int rectsRejectContained(KVMFRFrameDamageRect * rects, int count)
-{
-  bool removed[count];
-  memset(removed, 0, sizeof(removed));
-
-  for (int i = 0; i < count; ++i)
-  {
-    if (removed[i])
-      continue;
-
-    for (int j = 0; j < count; ++j)
-    {
-      if (j == i || removed[j])
-        continue;
-
-      removed[j] = rectContains(rects + i, rects + j);
-    }
-  }
 
   return removeRects(rects, count, removed);
 }

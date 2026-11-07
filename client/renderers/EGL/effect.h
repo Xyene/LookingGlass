@@ -29,7 +29,7 @@ typedef struct EGL_Texture    EGL_Texture;
 struct EGL_FilterRects;
 
 /*
- * Effects execute their enabled passes in insertion order. Each pass owns an
+ * Effects execute their passes in insertion order. Each pass owns an
  * intermediate render target and sampler, while shaders remain caller-owned
  * so they can be shared or selected at run time.
  */
@@ -40,11 +40,8 @@ bool egl_effectAddPass(EGL_Effect * effect, EGL_Shader * shader,
     EGL_EffectPass ** pass);
 
 void egl_effectPassSetShader(EGL_EffectPass * pass, EGL_Shader * shader);
-void egl_effectPassSetEnabled(EGL_EffectPass * pass, bool enabled);
 void egl_effectPassSetFilter(EGL_EffectPass * pass, GLenum minFilter,
     GLenum magFilter);
-void egl_effectPassSetWrap(EGL_EffectPass * pass, GLenum wrapS,
-    GLenum wrapT);
 
 bool egl_effectPassSetup(EGL_EffectPass * pass, enum EGL_PixelFormat pixFmt,
     unsigned int width, unsigned int height);

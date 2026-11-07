@@ -65,8 +65,6 @@ void app_setState(enum RunState state);
 bool app_transitionState(enum RunState from, enum RunState to);
 bool app_inputEnabled(void);
 bool app_isCaptureMode(void);
-bool app_isCaptureOnlyMode(void);
-bool app_isFormatValid(void);
 bool app_isOverlayMode(void);
 uint64_t app_mouseSeq(void);
 void app_mouseTrace(const char * file, unsigned int line,
@@ -223,9 +221,6 @@ void app_releaseAllKeybinds(void);
 
 bool app_guestIsLinux(void);
 bool app_guestIsWindows(void);
-bool app_guestIsOSX(void);
-bool app_guestIsBSD(void);
-bool app_guestIsOther(void);
 
 /**
  * Enable/disable the LG display

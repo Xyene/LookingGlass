@@ -163,12 +163,3 @@ void debug_error(const char * file, unsigned int line, const char * function,
   debug_levelVA(DEBUG_LEVEL_ERROR, file, line, function, format, va);
   va_end(va);
 }
-
-void debug_trace(const char * file, unsigned int line, const char * function,
-    const char * format, ...)
-{
-  va_list va;
-  va_start(va, format);
-  debug_levelVA(DEBUG_LEVEL_INFO, file, line, function, format, va);
-  va_end(va);
-}
