@@ -687,7 +687,6 @@ bool CHardwareFrameProcessor::Publish(
         copyDirtyRects, &nbCopyDirtyRects);
     fbRes->SetTiming(
       candidate.captureTime, candidate.postProcessStart, publishStart);
-    fbRes->SetCandidateIndex(candidateIndex);
     fbRes->SetPostProcessSample(
       candidate.timingEffectIndex, candidate.timingToken, fullCopy);
     fbRes->SetCopyDamage(copyDirtyRects, nbCopyDirtyRects,

@@ -56,7 +56,6 @@ class CFrameBufferResource
     unsigned                  m_nbCopyDirtyRects  = 0;
     unsigned                  m_copyPitch         = 0;
     unsigned                  m_copyBytesPerPixel = 0;
-    unsigned                  m_candidateIndex    = 0;
     std::atomic<bool>         m_completionHandled = false;
     ComPtr<ID3D12Resource>    m_res;
     void                    * m_map               = nullptr;
@@ -114,8 +113,5 @@ class CFrameBufferResource
     {
       return Atomic::Load(m_completionHandled, std::memory_order_acquire);
     }
-    void     SetCandidateIndex(unsigned index) { m_candidateIndex = index; }
-    unsigned GetCandidateIndex() const         { return m_candidateIndex; }
-
     ComPtr<ID3D12Resource> Get() { return m_res; }
 };
