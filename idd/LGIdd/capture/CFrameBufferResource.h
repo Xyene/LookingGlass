@@ -28,7 +28,6 @@
 #include <d3d12.h>
 #include <stdint.h>
 
-#include "capture/CFrameScheduler.h"
 #include "d3d/CInteropResource.h"
 #include "transport/PreparedFrameBuffer.h"
 
@@ -48,8 +47,6 @@ class CFrameBufferResource
     uint64_t                  m_captureTime       = 0;
     uint64_t                  m_postProcessStart  = 0;
     uint64_t                  m_copyStart         = 0;
-
-    CFrameScheduler::Schedule m_schedule          = {};
 
     unsigned                  m_timingEffectIndex = 0;
     uint64_t                  m_timingToken       = 0;
@@ -83,14 +80,6 @@ class CFrameBufferResource
     uint64_t GetCaptureTime     () const { return m_captureTime;      }
     uint64_t GetPostProcessStart() const { return m_postProcessStart; }
     uint64_t GetCopyStart       () const { return m_copyStart;        }
-    void SetSchedule(const CFrameScheduler::Schedule& schedule)
-    {
-      m_schedule = schedule;
-    }
-    const CFrameScheduler::Schedule& GetSchedule() const
-    {
-      return m_schedule;
-    }
 
     void SetPostProcessSample(
       unsigned effectIndex, uint64_t token, bool fullCopy)
