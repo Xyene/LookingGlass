@@ -2760,8 +2760,7 @@ void intHandler(int sig)
   }
 }
 
-static bool tryRenderer(const int index, const LG_RendererParams lgrParams,
-    bool * needsOpenGL)
+static bool tryRenderer(const int index, bool * needsOpenGL)
 {
   const LG_RendererOps *r = LG_Renderers[index];
 
@@ -2774,7 +2773,7 @@ static bool tryRenderer(const int index, const LG_RendererParams lgrParams,
   // create the renderer
   g_state.lgr  = NULL;
   *needsOpenGL = false;
-  if (!r->create(&g_state.lgr, lgrParams, needsOpenGL))
+  if (!r->create(&g_state.lgr, needsOpenGL))
   {
     g_state.lgr = NULL;
     return false;
@@ -3712,13 +3711,11 @@ static int lg_run(void)
 
   // select and init a renderer
   bool needsOpenGL = false;
-  LG_RendererParams lgrParams;
-  lgrParams.quickSplash = g_params.quickSplash;
 
   if (g_params.forceRenderer)
   {
     DEBUG_INFO("Trying forced renderer");
-    if (!tryRenderer(g_params.forceRendererIndex, lgrParams, &needsOpenGL))
+    if (!tryRenderer(g_params.forceRendererIndex, &needsOpenGL))
     {
       DEBUG_ERROR("Forced renderer failed to iniailize");
       return -1;
@@ -3729,7 +3726,7 @@ static int lg_run(void)
     // probe for a a suitable renderer
     for(unsigned int i = 0; i < LG_RENDERER_COUNT; ++i)
     {
-      if (tryRenderer(i, lgrParams, &needsOpenGL))
+      if (tryRenderer(i, &needsOpenGL))
         break;
     }
   }

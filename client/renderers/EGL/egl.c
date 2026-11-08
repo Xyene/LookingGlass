@@ -71,7 +71,6 @@ struct Inst
   LG_Renderer base;
 
   bool dmaSupport;
-  LG_RendererParams params;
   struct Options    opt;
 
   EGLNativeWindowType  nativeWind;
@@ -91,14 +90,11 @@ struct Inst
   bool                 formatValid;
 
   int               width, height;
-  float             uiScale;
   struct DoubleRect destRect;
   LG_RendererRotate rotate; //client side rotation
 
   float translateX  , translateY;
   float scaleX      , scaleY;
-  float splashRatio;
-  float screenScaleX, screenScaleY;
 
   int viewportWidth, viewportHeight;
   enum EGL_DesktopScaleType scaleType;
@@ -253,8 +249,7 @@ static void egl_setup(void)
   egl_postProcessEarlyInit();
 }
 
-static bool egl_create(LG_Renderer ** renderer, const LG_RendererParams params,
-    bool * needsOpenGL)
+static bool egl_create(LG_Renderer ** renderer, bool * needsOpenGL)
 {
   // check if EGL is even available
   if (!eglQueryString(EGL_NO_DISPLAY, EGL_EXTENSIONS))
@@ -272,9 +267,6 @@ static bool egl_create(LG_Renderer ** renderer, const LG_RendererParams params,
   }
   *renderer = &this->base;
 
-  // safe off parameteres and init our default option values
-  memcpy(&this->params, &params, sizeof(LG_RendererParams));
-
   this->opt.vsync        = option_get_bool("egl", "vsync");
   this->opt.doubleBuffer = option_get_bool("egl", "doubleBuffer");
 
@@ -282,9 +274,6 @@ static bool egl_create(LG_Renderer ** renderer, const LG_RendererParams params,
   this->translateY   = 0;
   this->scaleX       = 1.0f;
   this->scaleY       = 1.0f;
-  this->screenScaleX = 1.0f;
-  this->screenScaleY = 1.0f;
-  this->uiScale      = 1.0;
 
   LG_LOCK_INIT(this->desktopDamageLock);
   this->desktopDamage[0].count = -1;
@@ -627,7 +616,6 @@ static void egl_onResize(LG_Renderer * renderer, const int width, const int heig
 
   this->width   = width * scale;
   this->height  = height * scale;
-  this->uiScale = (float) scale;
   this->rotate  = rotate;
 
   this->destRect.x = destRect.x * scale;
@@ -649,10 +637,6 @@ static void egl_onResize(LG_Renderer * renderer, const int width, const int heig
 
   egl_update_scale_type(this);
   egl_calc_mouse_size(this);
-
-  this->splashRatio  = (float)width / (float)height;
-  this->screenScaleX = 1.0f / this->width;
-  this->screenScaleY = 1.0f / this->height;
 
   egl_calc_mouse_state(this);
   egl_update_pointer_scale(this);

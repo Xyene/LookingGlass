@@ -46,12 +46,6 @@
    (x)->swSurfaceDrawBitmap && \
    (x)->swSurfaceShow)
 
-typedef struct LG_RendererParams
-{
-  bool quickSplash;
-}
-LG_RendererParams;
-
 typedef enum LG_RendererSupport
 {
   LG_SUPPORTS_DMABUF,
@@ -244,8 +238,7 @@ typedef struct LG_RendererOps
 
   /* creates an instance of the renderer
    * Context: lg_run */
-  bool (*create)(LG_Renderer ** renderer, const LG_RendererParams params,
-      bool * needsOpenGL);
+  bool (*create)(LG_Renderer ** renderer, bool * needsOpenGL);
 
   /* initializes the renderer for use
    * Context: lg_run */

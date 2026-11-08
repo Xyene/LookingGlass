@@ -111,7 +111,6 @@ struct Inst
 {
   LG_Renderer base;
 
-  LG_RendererParams     params;
   struct OpenGL_Options opt;
 
   bool           amdPinnedMemSupport;
@@ -121,7 +120,6 @@ struct Inst
   LG_DSGLContext glContext;
 
   struct IntPoint window;
-  float           uiScale;
   _Atomic(bool)   frameUpdate;
 
   LG_Lock                    formatLock;
@@ -137,7 +135,6 @@ struct Inst
   LG_RendererFrameToken      pendingFrameToken;
   struct OpenGL_FrameRelease frameRelease;
 
-  uint64_t        drawStart;
   bool            hasBuffers;
   GLuint          vboID[BUFFER_COUNT];
   uint8_t       * texPixels[BUFFER_COUNT];
@@ -169,9 +166,7 @@ struct Inst
   uint32_t *        mouseRGBA;
   size_t            mouseRGBACapacity;
 
-  bool              mouseUpdate;
   bool              newShape;
-  LG_RendererCursor mouseType;
   bool              mouseVisible;
   struct MouseRect  mousePos;
 };
@@ -250,8 +245,7 @@ static void opengl_setup(void)
   option_register(opengl_options);
 }
 
-bool opengl_create(LG_Renderer ** renderer, const LG_RendererParams params,
-    bool * needsOpenGL)
+bool opengl_create(LG_Renderer ** renderer, bool * needsOpenGL)
 {
   // create our local storage
   struct Inst * this = calloc(1, sizeof(*this));
@@ -262,7 +256,6 @@ bool opengl_create(LG_Renderer ** renderer, const LG_RendererParams params,
   }
   *renderer = &this->base;
 
-  memcpy(&this->params, &params, sizeof(LG_RendererParams));
   this->opt.mipmap        = option_get_bool("opengl", "mipmap"       );
   this->opt.vsync         = option_get_bool("opengl", "vsync"        );
   this->opt.preventBuffer = option_get_bool("opengl", "preventBuffer");
@@ -367,7 +360,6 @@ void opengl_onResize(LG_Renderer * renderer, const int width, const int height, 
 
   this->window.x = width * scale;
   this->window.y = height * scale;
-  this->uiScale  = (float) scale;
 
   if (destRect.valid)
   {
@@ -463,7 +455,6 @@ bool opengl_onMouseEvent(LG_Renderer * renderer, const bool visible,
   this->mouseVisible = visible;
   this->mousePos.x   = fx;
   this->mousePos.y   = fy;
-  this->mouseUpdate  = true;
   return false;
 }
 
@@ -641,7 +632,6 @@ bool opengl_render(LG_Renderer * renderer, LG_RendererRotate rotate,
   else
     app_glSwapBuffers();
 
-  this->mouseUpdate = false;
   return true;
 }
 
@@ -1094,7 +1084,6 @@ static enum ConfigStatus configure(struct Inst * this)
   glBindTexture(GL_TEXTURE_2D, 0);
   g_gl_dynProcs.glBindBuffer(GL_PIXEL_UNPACK_BUFFER, 0);
 
-  this->drawStart   = nanotime();
   this->configured  = true;
   this->reconfigure = false;
 
@@ -1159,7 +1148,6 @@ static void updateMouseShape(struct Inst * this)
   const uint8_t *         data   = this->mouseData;
   uint32_t              * rgba   = this->mouseRGBA;
 
-  this->mouseType = cursor;
   switch(cursor)
   {
     case LG_CURSOR_MASKED_COLOR:
@@ -1306,7 +1294,6 @@ static void updateMouseShape(struct Inst * this)
     }
   }
 
-  this->mouseUpdate = true;
   LG_UNLOCK(this->mouseLock);
 }
 
