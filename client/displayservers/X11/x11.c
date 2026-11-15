@@ -1708,15 +1708,6 @@ static void x11XPresentEvent(XGenericEventCookie *cookie)
     case PresentCompleteNotify:
     {
       XPresentCompleteNotifyEvent * e = cookie->data;
-      const uint64_t previousMsc = atomic_load(&x11.presentMsc);
-      const uint64_t previousUst = atomic_load(&x11.presentUst);
-      if (previousMsc && e->msc > previousMsc && e->ust > previousUst)
-      {
-        const uint64_t period =
-          (e->ust - previousUst) * 1000 / (e->msc - previousMsc);
-        if (period)
-          atomic_store(&x11.presentPeriod, period);
-      }
       if (x11DoPresent(e->msc))
         atomic_store_explicit(
             &x11.presentDiscontinuity, true, memory_order_release);
