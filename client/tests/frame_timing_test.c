@@ -40,7 +40,6 @@ struct Feedback
 };
 
 static struct Feedback feed;
-static unsigned int rawConnectCalls;
 static unsigned int cancellableConnectCalls;
 static bool         connectSawCancellation;
 
@@ -214,15 +213,6 @@ static bool cancelled(void * opaque)
 {
   (void)opaque;
   return true;
-}
-
-static LG_TransportStatus rawConnect(LG_Transport * transport,
-    LG_TransportSession * session)
-{
-  (void)transport;
-  (void)session;
-  ++rawConnectCalls;
-  return LG_TRANSPORT_ERROR;
 }
 
 static LG_TransportStatus cancellableConnect(LG_Transport * transport,
@@ -723,12 +713,10 @@ static void testFramePayloadBookkeeping(void)
 
 static void testConnectCancellation(void)
 {
-  rawConnectCalls         = 0;
   cancellableConnectCalls = 0;
   connectSawCancellation  = false;
   const LG_TransportOps ops =
   {
-    .connect            = rawConnect,
     .connectCancellable = cancellableConnect,
   };
   struct TransportSessionProbe probe =
@@ -740,7 +728,6 @@ static void testConnectCancellation(void)
   CHECK(transportSessionProbe(&probe) == 0);
   CHECK(atomic_load_explicit(&probe.done, memory_order_acquire));
   CHECK(probe.status == LG_TRANSPORT_DISCONNECTED);
-  CHECK(rawConnectCalls == 0);
   CHECK(cancellableConnectCalls == 1);
   CHECK(connectSawCancellation);
 }

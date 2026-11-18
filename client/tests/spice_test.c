@@ -559,7 +559,8 @@ static void testConnectFail(void)
   initFixture(&f);
 
   LG_TransportSession session;
-  CHECK(LGT_SPICE.connect(&f.transport, &session) == LG_TRANSPORT_ERROR);
+  CHECK(LGT_SPICE.connectCancellable(&f.transport, &session, NULL, NULL) ==
+      LG_TRANSPORT_ERROR);
   CHECK(!f.transport.thread);
   CHECK(!LGT_SPICE.sessionValid(&f.transport));
   CHECK(atomic_load(&ps.connectN) == 1);
@@ -586,7 +587,8 @@ static void testPreReadyDrop(void)
   initFixture(&f);
 
   LG_TransportSession session;
-  CHECK(LGT_SPICE.connect(&f.transport, &session) == LG_TRANSPORT_ERROR);
+  CHECK(LGT_SPICE.connectCancellable(&f.transport, &session, NULL, NULL) ==
+      LG_TRANSPORT_ERROR);
   CHECK(!f.transport.thread);
   CHECK(!LGT_SPICE.sessionValid(&f.transport));
   CHECK(atomic_load(&ps.connectN) == 1);
@@ -648,7 +650,8 @@ static void testReadyDrop(void)
         &f.transport, &surfaceEvents, &f.log));
 
   LG_TransportSession session;
-  CHECK(LGT_SPICE.connect(&f.transport, &session) == LG_TRANSPORT_OK);
+  CHECK(LGT_SPICE.connectCancellable(&f.transport, &session, NULL, NULL) ==
+      LG_TRANSPORT_OK);
   CHECK(LGT_SPICE.sessionValid(&f.transport));
   CHECK(strcmp(session.version, "SPICE") == 0);
   CHECK(strcmp(session.name, "test-vm") == 0);
@@ -705,8 +708,9 @@ static void testSessionOrder(void)
   initFixture(&second);
 
   LG_TransportSession session;
-  CHECK(LGT_SPICE.connect(&first.transport, &session) == LG_TRANSPORT_OK);
-  CHECK(LGT_SPICE.connect(&second.transport, &session) ==
+  CHECK(LGT_SPICE.connectCancellable(&first.transport, &session, NULL, NULL) ==
+      LG_TRANSPORT_OK);
+  CHECK(LGT_SPICE.connectCancellable(&second.transport, &session, NULL, NULL) ==
       LG_TRANSPORT_ERROR);
   CHECK(!second.transport.thread);
   CHECK(atomic_load(&ps.connectN) == 1);
@@ -715,7 +719,8 @@ static void testSessionOrder(void)
 
   LGT_SPICE.disconnect(&first.transport);
   CHECK(!LGT_SPICE.sessionValid(&first.transport));
-  CHECK(LGT_SPICE.connect(&second.transport, &session) == LG_TRANSPORT_OK);
+  CHECK(LGT_SPICE.connectCancellable(&second.transport, &session, NULL, NULL) ==
+      LG_TRANSPORT_OK);
   CHECK(atomic_load(&ps.connectN) == 2);
   CHECK(LGT_SPICE.sessionValid(&second.transport));
   LGT_SPICE.disconnect(&second.transport);

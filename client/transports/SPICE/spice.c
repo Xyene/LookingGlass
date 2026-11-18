@@ -285,12 +285,6 @@ static LG_TransportStatus spiceConnectCancellable(LG_Transport * transport,
   return LG_TRANSPORT_OK;
 }
 
-static LG_TransportStatus spiceConnect(LG_Transport * transport,
-    LG_TransportSession * session)
-{
-  return spiceConnectCancellable(transport, session, NULL, NULL);
-}
-
 static void spiceDisconnect(LG_Transport * transport)
 {
   if (!transport->thread)
@@ -371,7 +365,6 @@ const LG_TransportOps LGT_SPICE =
   .setup              = spiceSetup,
   .create             = spiceCreate,
   .destroy            = spiceDestroy,
-  .connect            = spiceConnect,
   .connectCancellable = spiceConnectCancellable,
   .disconnect         = spiceDisconnect,
   .sessionValid       = spiceSessionValid,

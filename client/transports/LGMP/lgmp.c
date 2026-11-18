@@ -1148,18 +1148,6 @@ static LG_TransportStatus lgmp_connectInternal(LG_Transport * this,
   }
 }
 
-static LG_TransportStatus lgmp_connect(LG_Transport * this,
-    LG_TransportSession * session)
-{
-  lgmp_retainVideoStatusLifetime(this);
-  LG_TransportStatus status =
-    lgmp_connectInternal(this, session, NULL, NULL);
-  if (lgmp_destroyRequested(this))
-    status = LG_TRANSPORT_DISCONNECTED;
-  lgmp_releaseVideoStatusLifetime(this);
-  return status;
-}
-
 static void lgmp_disconnect(LG_Transport * this)
 {
   if (!this->client)
@@ -2760,7 +2748,6 @@ const LG_TransportOps LGT_LGMP =
   .setup            = lgmp_setup,
   .create           = lgmp_create,
   .destroy          = lgmp_destroy,
-  .connect            = lgmp_connect,
   .connectCancellable = lgmp_connectCancellable,
   .disconnect         = lgmp_disconnect,
   .sessionValid     = lgmp_sessionValid,

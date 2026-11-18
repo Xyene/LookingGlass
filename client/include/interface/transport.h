@@ -554,10 +554,9 @@ typedef struct LG_TransportOps
   bool (*create)(LG_Transport ** transport);
   void (*destroy)(LG_Transport ** transport);
 
-  LG_TransportStatus (*connect)(LG_Transport * transport,
-      LG_TransportSession * session);
   /* Required session entry point. The callback must be observed promptly
-   * while establishing a session, and cancellation must bound this call. */
+   * while establishing a session, and cancellation must bound this call.
+   * A NULL callback disables cancellation. */
   LG_TransportStatus (*connectCancellable)(LG_Transport * transport,
       LG_TransportSession * session, LG_TransportCancelledFn cancelled,
       void * opaque);

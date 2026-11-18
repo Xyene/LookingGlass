@@ -580,8 +580,8 @@ static bool stateInit(TestState * state)
   CHECK(lgmpHostProcess(state->host) == LGMP_OK);
 
   LG_TransportSession transportSession;
-  CHECK(LGT_LGMP.connect(state->transport, &transportSession) ==
-      LG_TRANSPORT_OK);
+  CHECK(LGT_LGMP.connectCancellable(state->transport, &transportSession,
+        NULL, NULL) == LG_TRANSPORT_OK);
   CHECK(transportSession.features & LG_TRANSPORT_FEATURE_FRAME_SCHEDULE);
   const LG_VideoOps * videoOps = LGT_LGMP.getVideoOps(state->transport);
   CHECK(videoOps && videoOps->type == LG_VIDEO_TYPE_FRAME && videoOps->frame);

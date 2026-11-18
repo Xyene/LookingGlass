@@ -810,7 +810,6 @@ const LG_TransportOps LGT_Test =
   .setup         = test_setup,
   .create        = test_create,
   .destroy       = test_destroy,
-  .connect       = test_connect,
   .connectCancellable = test_connectCancellable,
   .disconnect    = test_disconnect,
   .sessionValid  = test_sessionValid,
