@@ -21,11 +21,9 @@
 #pragma once
 
 #include "capture/CFrameBufferResource.h"
-#include "capture/FramePipeline.h"
 #include "transport/PreparedFrameBuffer.h"
 
 struct CD3D12Device;
-class IFrameTransport;
 
 class CFrameBufferPool
 {
@@ -35,7 +33,7 @@ private:
   CFrameBufferResource m_buffers[FRAME_BUFFER_RESOURCES];
 
 public:
-  void Init(IFrameTransport *, CD3D12Device * dx12);
+  void Init(CD3D12Device * dx12);
   void Reset();
 
   CFrameBufferResource * Get(

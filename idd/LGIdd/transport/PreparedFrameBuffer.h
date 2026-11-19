@@ -55,7 +55,6 @@ enum class FrameDone
 
 struct PreparedFrameBuffer
 {
-  FrameToken token;
   unsigned   resourceSlot = 0;
   uint8_t  * mem          = nullptr;
   uint64_t   heapOffset   = 0;

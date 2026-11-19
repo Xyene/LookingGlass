@@ -21,8 +21,7 @@
 #include "capture/CFrameBufferPool.h"
 #include <stdint.h>
 
-void CFrameBufferPool::Init(
-  IFrameTransport *, CD3D12Device * dx12)
+void CFrameBufferPool::Init(CD3D12Device * dx12)
 {
   m_dx12 = dx12;
 }
@@ -40,7 +39,7 @@ CFrameBufferResource * CFrameBufferPool::Get(
     return nullptr;
 
   CFrameBufferResource * fbr = &m_buffers[buffer.resourceSlot];
-  if (!fbr->Init(m_dx12, buffer.token, buffer.mem,
+  if (!fbr->Init(m_dx12, buffer.mem,
       buffer.heapOffset, minSize, buffer.capacity, buffer.direct))
     return nullptr;
 

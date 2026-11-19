@@ -38,7 +38,7 @@ CFrameProcessor::CFrameProcessor(IFrameTransport * transport,
   m_terminateEvent(terminateEvent)
 {
   m_readyEvent.Attach(CreateEvent(nullptr, FALSE, FALSE, nullptr));
-  m_frameBuffers.Init(m_transport, m_dx12.get());
+  m_frameBuffers.Init(m_dx12.get());
 }
 
 bool CFrameProcessor::IsValid() const

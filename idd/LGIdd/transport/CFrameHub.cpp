@@ -913,10 +913,6 @@ bool CFrameHub::PrepareFrameBatch(const FramePlan& plan,
         ResetEvent(sink.drained);
 
       PreparedFrameBuffer& output = prepared.targets[index];
-      output.token.backend = request.backend;
-      output.token.epoch  = request.epoch;
-      output.token.slot   = result.slot;
-      output.token.serial = batch->serial;
       output.resourceSlot =
         request.sink * FRAME_SINK_BUFFERS + resourceLane;
       output.mem          = result.mem;

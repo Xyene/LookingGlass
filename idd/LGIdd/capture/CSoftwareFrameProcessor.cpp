@@ -45,8 +45,6 @@ void CSoftwareFrameProcessor::CompletionFunction(
   CFrameBufferResource * fbRes =
     batch.accepted == 1U && batch.prepared.count == 1 ?
       batch.resources[0] : nullptr;
-  if (fbRes)
-    fbRes->MarkCompletion();
   const bool succeeded = result && fbRes;
 
   if (succeeded)
@@ -284,7 +282,6 @@ bool CSoftwareFrameProcessor::Submit(const FrameSubmission& submission)
       submission.timingEffectIndex, submission.timingToken, fullCopy);
     fbRes->SetCopyDamage(copyDirtyRects, nbCopyDirtyRects,
       fullCopy, pitch, bytesPerPixel);
-    fbRes->ResetCompletion();
 
     copySlot->BeginTiming();
     postProcessor.CopyToFrameBuffer(copySlot->GetGfxList(),

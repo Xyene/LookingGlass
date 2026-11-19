@@ -25,7 +25,7 @@
 #include <cstring>
 
 bool CFrameBufferResource::Init(CD3D12Device * dx12,
-  const FrameToken& token, uint8_t * base, uint64_t heapOffset, size_t size,
+  uint8_t * base, uint64_t heapOffset, size_t size,
   size_t maxFrameSize, bool direct)
 {
   if (size > maxFrameSize)
@@ -59,7 +59,6 @@ bool CFrameBufferResource::Init(CD3D12Device * dx12,
       m_capacity == maxFrameSize && m_heapOffset == heapOffset &&
       m_direct == direct)
   {
-    m_token     = token;
     m_frameSize = size;
     return true;
   }
@@ -138,7 +137,6 @@ bool CFrameBufferResource::Init(CD3D12Device * dx12,
 
   m_res->SetName(resName);
 
-  m_token      = token;
   m_base       = base;
   m_size       = size;
   m_capacity   = maxFrameSize;
@@ -156,7 +154,6 @@ void CFrameBufferResource::Reset()
     m_map = NULL;
   }
 
-  m_token             = {};
   m_base              = nullptr;
   m_size              = 0;
   m_capacity          = 0;

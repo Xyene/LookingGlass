@@ -20,16 +20,14 @@
 
 #pragma once
 
-#include "Atomic.h"
-
 #include <Windows.h>
 #include <wdf.h>
 #include <wrl.h>
 #include <d3d12.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #include "d3d/CInteropResource.h"
-#include "transport/PreparedFrameBuffer.h"
 
 struct CD3D12Device;
 
@@ -38,7 +36,6 @@ using namespace Microsoft::WRL;
 class CFrameBufferResource
 {
   private:
-    FrameToken                m_token             = {};
     uint8_t                 * m_base              = nullptr;
     size_t                    m_size              = 0;
     size_t                    m_capacity          = 0;
@@ -56,16 +53,14 @@ class CFrameBufferResource
     unsigned                  m_nbCopyDirtyRects  = 0;
     unsigned                  m_copyPitch         = 0;
     unsigned                  m_copyBytesPerPixel = 0;
-    std::atomic<bool>         m_completionHandled = false;
     ComPtr<ID3D12Resource>    m_res;
     void                    * m_map               = nullptr;
 
   public:
-    bool Init(CD3D12Device * dx12, const FrameToken& token, uint8_t * base,
+    bool Init(CD3D12Device * dx12, uint8_t * base,
       uint64_t heapOffset, size_t size, size_t maxFrameSize, bool direct);
     void Reset();
 
-    const FrameToken& GetToken() const { return m_token;     }
     size_t            GetFrameSize()   { return m_frameSize; }
     void *            GetMap()         { return m_map;       }
 
@@ -98,20 +93,6 @@ class CFrameBufferResource
     unsigned GetCopyBytesPerPixel () const
     {
       return m_copyBytesPerPixel;
-    }
-    void ResetCompletion()
-    {
-      Atomic::Store(
-        m_completionHandled, false, std::memory_order_release);
-    }
-    void MarkCompletion()
-    {
-      Atomic::Store(
-        m_completionHandled, true, std::memory_order_release);
-    }
-    bool CompletionHandled() const
-    {
-      return Atomic::Load(m_completionHandled, std::memory_order_acquire);
     }
     ComPtr<ID3D12Resource> Get() { return m_res; }
 };
