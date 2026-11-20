@@ -166,7 +166,6 @@ struct LG_Transport
   uint64_t    recoverySession;
   uint64_t    recoveryHeartbeatTime;
   uint32_t    recoveryCandidateHeartbeat;
-  uint32_t    recoveryLGMPVersion;
   bool        recoveryLive;
   atomic_bool destroyPending;
 };
@@ -579,10 +578,7 @@ static bool lgmp_refreshRecoveryLockedCancellable(
       if (this->recoveryLive && this->recoverySession == header.session &&
           now - this->recoveryHeartbeatTime <=
             LGMP_RECOVERY_LIVE_TIMEOUT_US)
-      {
-        this->recoveryLGMPVersion = header.lgmpVersion;
         return true;
-      }
     }
     else
     {

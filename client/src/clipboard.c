@@ -107,7 +107,6 @@ static struct
   LG_ClipboardData    remoteRequestType;
   bool                remoteStarted;
   bool                remoteBlocked;
-  uint64_t            remoteSizeHint;
   uint64_t            remoteOffset;
 
   uint8_t * remoteBuffer;
@@ -283,7 +282,6 @@ static LG_ClipboardRequest clearRemoteRequestNL(void)
   clipboard.remoteRequestType    = LG_CLIPBOARD_DATA_NONE;
   clipboard.remoteStarted        = false;
   clipboard.remoteBlocked        = false;
-  clipboard.remoteSizeHint       = LG_CLIPBOARD_SIZE_UNKNOWN;
   clipboard.remoteOffset         = 0;
   clipboard.remoteBuffer         = NULL;
   clipboard.remoteBufferSize     = 0;
@@ -1644,7 +1642,6 @@ static LG_ClipboardResult sendBegin(LG_ClipboardRequest transfer,
   if (result == LG_CLIPBOARD_RESULT_ACCEPTED)
   {
     clipboard.remoteStarted  = true;
-    clipboard.remoteSizeHint = sizeHint;
     clipboard.remoteOffset   = 0;
   }
   else if (result == LG_CLIPBOARD_RESULT_BLOCKED)

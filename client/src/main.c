@@ -4056,14 +4056,9 @@ restart:
   if (session.osName[0])
     DEBUG_INFO("OS Name  : %s", session.osName);
 
-  g_state.guestOS        = session.os;
-  g_state.guestUUIDValid = session.uuidValid;
+  g_state.guestOS = session.os;
   if (session.uuidValid)
-  {
-    memcpy(g_state.guestUUID, session.uuid, sizeof(g_state.guestUUID));
-    lgTransportFallback_setPrimaryUUID(
-        g_state.fallback, g_state.guestUUID);
-  }
+    lgTransportFallback_setPrimaryUUID(g_state.fallback, session.uuid);
   else
     lgTransportFallback_clearPrimaryUUID(g_state.fallback);
   g_state.transportFeatures = session.features;
@@ -4139,7 +4134,6 @@ restart:
   {
     atomic_store_explicit(
         &g_state.lgHostConnected, false, memory_order_release);
-    g_state.guestUUIDValid = false;
 
     lgSignalEvent(e_startup);
     lgSignalEvent(g_state.frameEvent);

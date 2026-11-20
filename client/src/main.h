@@ -118,8 +118,6 @@ struct AppState
   atomic_uint transportLost;
   atomic_bool forceRecovery;
 
-  uint8_t guestUUID[16];
-  bool    guestUUIDValid;
   LG_TransportGuestOS guestOS;
 
   atomic_bool lgHostConnected;
