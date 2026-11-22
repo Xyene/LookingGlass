@@ -44,10 +44,6 @@ private:
   CLGMPClipboardTransport  m_clipboard;
   CRecovery                m_recovery;
   std::atomic<bool>        m_ready = false;
-  FrameCfg                 m_activeCfg;
-  FrameCfg                 m_pendingCfg;
-  bool                     m_hasActive  = false;
-  bool                     m_hasPending = false;
 
 public:
   explicit CLGMPTransport(const TransportInstance& config);
@@ -68,9 +64,10 @@ public:
 
   const FrameProfile * Profiles(unsigned& count) const override;
   CfgResult Probe(const FrameCfg& cfg) const override;
+  // LGMP configures buffers per frame; preparation only validates the route.
   CfgResult Prepare(const FrameCfg& cfg) override;
-  void Commit() override;
-  void Abort() override;
+  void Commit() override {}
+  void Abort() override {}
 
   std::shared_ptr<const FrameCaps> GetFrameCaps() const override;
   DirectFrameBufferMemory GetDirectMemory() const override;

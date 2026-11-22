@@ -241,8 +241,6 @@ ITransport::ProcessResult CLGMPTransport::Process(ITransportEvents& events)
 void CLGMPTransport::Stop()
 {
   Atomic::Store(m_ready, false, std::memory_order_release);
-  Abort();
-  m_hasActive = false;
   m_clipboard.Stop();
   m_input.Stop();
 }
@@ -333,28 +331,7 @@ CfgResult CLGMPTransport::Probe(const FrameCfg& cfg) const
 
 CfgResult CLGMPTransport::Prepare(const FrameCfg& cfg)
 {
-  m_hasPending = false;
-  const CfgResult result = Probe(cfg);
-  if (result != CfgResult::ACCEPTED)
-    return result;
-
-  m_pendingCfg = cfg;
-  m_hasPending = true;
-  return CfgResult::ACCEPTED;
-}
-
-void CLGMPTransport::Commit()
-{
-  if (!m_hasPending)
-    return;
-  m_activeCfg  = m_pendingCfg;
-  m_hasActive  = true;
-  m_hasPending = false;
-}
-
-void CLGMPTransport::Abort()
-{
-  m_hasPending = false;
+  return Probe(cfg);
 }
 
 std::shared_ptr<const FrameCaps> CLGMPTransport::GetFrameCaps() const
