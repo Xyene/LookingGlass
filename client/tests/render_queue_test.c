@@ -186,7 +186,7 @@ static bool mouseShape(LG_Renderer * renderer, LG_RendererCursor type,
   return true;
 }
 
-static bool mouseEvent(LG_Renderer * renderer, bool visible,
+static void mouseEvent(LG_Renderer * renderer, bool visible,
     int x, int y, int hx, int hy)
 {
   (void)renderer;
@@ -196,7 +196,6 @@ static bool mouseEvent(LG_Renderer * renderer, bool visible,
   f.cursorY       = y;
   f.cursorHX      = hx;
   f.cursorHY      = hy;
-  return true;
 }
 
 static void mouseColor(LG_Renderer * renderer,

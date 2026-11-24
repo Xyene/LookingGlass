@@ -202,31 +202,6 @@ static inline bool lg_rendererCursorValidate(LG_RendererCursor type,
 
 typedef struct LG_Renderer LG_Renderer;
 
-typedef enum LG_RendererInteropType
-{
-  LG_RENDERER_INTEROP_NONE,
-  LG_RENDERER_INTEROP_EGL,
-}
-LG_RendererInteropType;
-
-#define LG_RENDERER_INTEROP_VERSION 1
-
-typedef struct LG_RendererInterop
-{
-  uint32_t version;
-  uint32_t size;
-  LG_RendererInteropType type;
-  struct
-  {
-    EGLDisplay display;
-    EGLConfig config;
-    EGLContext shareContext;
-    bool dmaBufImport;
-  }
-  egl;
-}
-LG_RendererInterop;
-
 typedef struct LG_RendererOps
 {
   /* returns the friendly name of the renderer */
@@ -252,11 +227,6 @@ typedef struct LG_RendererOps
    * Context: renderThread */
   bool (*supports)(LG_Renderer * renderer, LG_RendererSupport support);
 
-  /* optionally exposes the initialized renderer device context to a transport.
-   * The transport must create its own shared context and release it before the
-   * renderer is deinitialized. Context: lg_run */
-  bool (*getInterop)(LG_Renderer * renderer, LG_RendererInterop * interop);
-
   /* called when the renderer is to reset it's state
    * Context: lg_run & frameThread */
   void (*onRestart)(LG_Renderer * renderer);
@@ -267,9 +237,9 @@ typedef struct LG_RendererOps
       const double scale, const LG_RendererRect destRect,
       LG_RendererRotate rotate);
 
-  /* called when the Dear ImGui font atlas texture must be uploaded
+  /* notified after the Dear ImGui font atlas has been rebuilt
    * Context: renderThread */
-  bool (*onFontUpdate)(LG_Renderer * renderer);
+  void (*onFontUpdate)(LG_Renderer * renderer);
 
   /* called when the mouse shape has changed
    * Context: cursorThread */
@@ -287,7 +257,7 @@ typedef struct LG_RendererOps
 
   /* called when the mouse has moved or changed visibillity
    * Context: cursorThread */
-  bool (*onMouseEvent)(LG_Renderer * renderer, const bool visible, int x, int y,
+  void (*onMouseEvent)(LG_Renderer * renderer, const bool visible, int x, int y,
       const int hx, const int hy);
 
   /* called when the frame format has changed

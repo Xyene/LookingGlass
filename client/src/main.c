@@ -1026,8 +1026,8 @@ static int renderThread(void * unused)
             g_params.uiSize * g_state.windowScale, &g_state.fontLarge))
         DEBUG_FATAL("Failed to build font atlas: %s (%s)", g_params.uiFont, g_state.fontName);
 
-      if (g_state.lgr && !RENDERER(onFontUpdate))
-        DEBUG_FATAL("Failed to upload the ImGui font atlas");
+      if (g_state.lgr)
+        RENDERER(onFontUpdate);
 
       g_state.fontScale = g_state.windowScale;
     }
@@ -1161,10 +1161,7 @@ static int renderThread(void * unused)
 
   core_stopVideoThreads();
 
-  if (g_state.videoOps && g_state.videoOps->type == LG_VIDEO_TYPE_FRAME &&
-      g_state.videoOps->frame->detachRenderer)
-    g_state.videoOps->frame->detachRenderer(g_state.transport.handle);
-  else if (g_state.videoOps &&
+  if (g_state.videoOps &&
       g_state.videoOps->type == LG_VIDEO_TYPE_SW_SURFACE)
   {
     lgSwSurface_setActive(g_state.videoOps->swSurface,
@@ -3835,25 +3832,10 @@ static int lg_run(void)
   // the end of the output
   lgWaitEvent(e_startup, TIMEOUT_INFINITE);
 
-  LG_RendererInterop interop = {
-    .version = LG_RENDERER_INTEROP_VERSION,
-    .size    = sizeof(interop),
-  };
-  const LG_RendererInterop * interopPtr = NULL;
-  if (g_state.lgr->ops.getInterop &&
-      g_state.lgr->ops.getInterop(g_state.lgr, &interop))
-    interopPtr = &interop;
-  bool videoAttached;
-  if (g_state.videoOps->type == LG_VIDEO_TYPE_FRAME)
-    videoAttached = !g_state.videoOps->frame->attachRenderer ||
-      g_state.videoOps->frame->attachRenderer(
-          g_state.transport.handle, interopPtr);
-  else
-    videoAttached = g_state.videoOps->swSurface->attach(
-        g_state.transport.handle, &swSurfaceEvents,
-        (void *)(uintptr_t)LG_VIDEO_SOURCE_PRIMARY);
-
-  if (!videoAttached)
+  if (g_state.videoOps->type == LG_VIDEO_TYPE_SW_SURFACE &&
+      !g_state.videoOps->swSurface->attach(
+          g_state.transport.handle, &swSurfaceEvents,
+          (void *)(uintptr_t)LG_VIDEO_SOURCE_PRIMARY))
   {
     DEBUG_ERROR("Failed to attach the video source");
     return -1;

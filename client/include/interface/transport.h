@@ -35,7 +35,6 @@
 #define LG_TRANSPORT_MAX_DAMAGE_RECTS LG_MAX_FRAME_DAMAGE_RECTS
 
 typedef struct LG_Transport LG_Transport;
-typedef struct LG_RendererInterop LG_RendererInterop;
 
 typedef bool (*LG_TransportCancelledFn)(void * opaque);
 
@@ -463,9 +462,6 @@ typedef struct LG_FrameOps
       LG_VideoStatusFn callback, void * callbackOpaque);
 
   bool (*supportsDMA)(LG_Transport * transport);
-  bool (*attachRenderer)(LG_Transport * transport,
-      const LG_RendererInterop * interop);
-  void (*detachRenderer)(LG_Transport * transport);
 
   LG_TransportStatus (*nextFrame)(LG_Transport * transport, bool useDMA,
       LG_TransportFrame * frame);

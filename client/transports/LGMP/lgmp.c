@@ -1514,16 +1514,6 @@ static bool lgmp_supportsDMA(LG_Transport * this)
   return this->client && this->allowDMA && ivshmemHasDMA(&this->shm);
 }
 
-static bool lgmp_attachRenderer(LG_Transport * this,
-    const LG_RendererInterop * interop)
-{
-  return true;
-}
-
-static void lgmp_detachRenderer(LG_Transport * this)
-{
-}
-
 static LG_TransportStatus lgmp_subscribe(PLGMPClient client, uint32_t id,
     PLGMPClientQueue * queue)
 {
@@ -2713,8 +2703,6 @@ static const LG_FrameOps lgmpFrameOps =
 {
   .setStatusListener = lgmp_setVideoStatusListener,
   .supportsDMA       = lgmp_supportsDMA,
-  .attachRenderer    = lgmp_attachRenderer,
-  .detachRenderer    = lgmp_detachRenderer,
   .nextFrame         = lgmp_nextFrame,
   .getFrameTiming    = lgmp_getFrameTiming,
   .releaseFrame      = lgmp_releaseFrame,

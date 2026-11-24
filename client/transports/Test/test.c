@@ -451,16 +451,6 @@ static bool test_supportsDMA(LG_Transport * this)
   return false;
 }
 
-static bool test_attachRenderer(LG_Transport * this,
-    const LG_RendererInterop * interop)
-{
-  return true;
-}
-
-static void test_detachRenderer(LG_Transport * this)
-{
-}
-
 static uint16_t test_floatToHalf(float value)
 {
   union
@@ -781,8 +771,6 @@ static const LG_InputOps * test_getInputOps(LG_Transport * this,
 static const LG_FrameOps testFrameOps =
 {
   .supportsDMA    = test_supportsDMA,
-  .attachRenderer = test_attachRenderer,
-  .detachRenderer = test_detachRenderer,
   .nextFrame      = test_nextFrame,
   .getFrameTiming = test_getFrameTiming,
   .releaseFrame   = test_releaseFrame,

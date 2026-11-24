@@ -377,9 +377,8 @@ void opengl_onResize(LG_Renderer * renderer, const int width, const int height, 
   glOrtho(0, this->window.x, this->window.y, 0, -1, 1);
 }
 
-static bool opengl_onFontUpdate(LG_Renderer * renderer)
+static void opengl_onFontUpdate(LG_Renderer * renderer)
 {
-  return true;
 }
 
 bool opengl_onMouseShape(LG_Renderer * renderer, const LG_RendererCursor cursor,
@@ -439,7 +438,7 @@ bool opengl_onMouseShape(LG_Renderer * renderer, const LG_RendererCursor cursor,
   return true;
 }
 
-bool opengl_onMouseEvent(LG_Renderer * renderer, const bool visible,
+void opengl_onMouseEvent(LG_Renderer * renderer, const bool visible,
     int x, int y, const int hx, const int hy)
 {
   struct Inst * this = UPCAST(struct Inst, renderer);
@@ -450,12 +449,11 @@ bool opengl_onMouseEvent(LG_Renderer * renderer, const bool visible,
   if (this->mousePos.x == fx &&
       this->mousePos.y == fy &&
       this->mouseVisible == visible)
-    return true;
+    return;
 
   this->mouseVisible = visible;
   this->mousePos.x   = fx;
   this->mousePos.y   = fy;
-  return false;
 }
 
 bool opengl_onFrameFormat(LG_Renderer * renderer, const LG_RendererFormat format)

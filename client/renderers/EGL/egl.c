@@ -104,7 +104,6 @@ struct Inst
   int   cursorHX   , cursorHY;
   float mouseWidth , mouseHeight;
   float mouseScaleX, mouseScaleY;
-  bool  showDamage;
   bool  scalePointer;
 
   struct CursorState cursorLast;
@@ -340,23 +339,6 @@ static bool egl_supports(LG_Renderer * renderer, LG_RendererSupport flag)
     default:
       return false;
   }
-}
-
-static bool egl_getInterop(LG_Renderer * renderer,
-    LG_RendererInterop * interop)
-{
-  struct Inst * this = UPCAST(struct Inst, renderer);
-  if (!this->display || !this->context || !this->configs ||
-      interop->size < sizeof(*interop))
-    return false;
-
-  interop->version          = LG_RENDERER_INTEROP_VERSION;
-  interop->type             = LG_RENDERER_INTEROP_EGL;
-  interop->egl.display      = this->display;
-  interop->egl.config       = this->configs;
-  interop->egl.shareContext = this->context;
-  interop->egl.dmaBufImport = this->dmaSupport;
-  return true;
 }
 
 static void egl_onRestart(LG_Renderer * renderer)
@@ -655,10 +637,9 @@ static void egl_onResize(LG_Renderer * renderer, const int width, const int heig
   egl_desktopResize(this->desktop, this->width, this->height);
 }
 
-static bool egl_onFontUpdate(LG_Renderer * renderer)
+static void egl_onFontUpdate(LG_Renderer * renderer)
 {
   egl_stateInvalidate();
-  return true;
 }
 
 static bool egl_onMouseShape(LG_Renderer * renderer, const LG_RendererCursor cursor,
@@ -694,7 +675,7 @@ static void egl_onMouseWhiteLevel(LG_Renderer * renderer,
   egl_cursorSetSDRWhiteLevel(this->cursor, sdrWhiteLevel);
 }
 
-static bool egl_onMouseEvent(LG_Renderer * renderer, const bool visible,
+static void egl_onMouseEvent(LG_Renderer * renderer, const bool visible,
     int x, int y, const int hx, const int hy)
 {
   struct Inst * this = UPCAST(struct Inst, renderer);
@@ -704,7 +685,6 @@ static bool egl_onMouseEvent(LG_Renderer * renderer, const bool visible,
   this->cursorHX      = hx;
   this->cursorHY      = hy;
   egl_calc_mouse_state(this);
-  return true;
 }
 
 static bool egl_updateHDRState(struct Inst * this, bool force)
@@ -1956,7 +1936,6 @@ struct LG_RendererOps LGR_EGL =
   .initialize            = egl_initialize,
   .deinitialize          = egl_deinitialize,
   .supports              = egl_supports,
-  .getInterop            = egl_getInterop,
   .onRestart             = egl_onRestart,
   .onResize              = egl_onResize,
   .onFontUpdate          = egl_onFontUpdate,
