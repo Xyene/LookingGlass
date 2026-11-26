@@ -351,8 +351,7 @@ static void xdgOutputLogicalSizeHandler(void * opaque, struct zxdg_output_v1 * x
     int32_t width, int32_t height)
 {
   struct WaylandOutput * node = opaque;
-  node->logicalWidth  = width;
-  node->logicalHeight = height;
+  node->logicalWidth = width;
 }
 
 static void xdgOutputDoneHandler(void * opaque, struct zxdg_output_v1 * xdgOutput)

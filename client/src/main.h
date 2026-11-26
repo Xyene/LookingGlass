@@ -91,7 +91,6 @@ struct AppState
   bool             modSuper;
   uint64_t         lastImGuiFrame;
   bool             renderImGuiTwice;
-  bool             exclusiveEvdev;
 
   struct LG_DisplayServerOps * ds;
   bool                         dsInitialized;
@@ -145,7 +144,6 @@ struct AppState
   struct Point         srcSize;
   LG_RendererRect      dstRect;
   bool                 posInfoValid;
-  bool                 alignToGuest;
   atomic_uint_least64_t shaderMousePosition;
   atomic_uint_least32_t shaderMouseState;
 

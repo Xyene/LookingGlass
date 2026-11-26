@@ -398,7 +398,6 @@ static void x11CheckEWMHSupport(void)
   }
 
   DEBUG_INFO("EWMH-compliant window manager detected: %s", wmName);
-  x11.ewmhSupport = true;
 
   if (strcmp(wmName, "i3") == 0)
     x11.wm = &X11WM_i3;

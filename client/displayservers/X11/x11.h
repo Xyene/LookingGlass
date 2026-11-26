@@ -71,7 +71,6 @@ struct X11DSState
 
   //Extended Window Manager Hints
   //ref: https://specifications.freedesktop.org/wm-spec/latest/
-  bool              ewmhSupport;
   bool              ewmhHasFocusEvent;
 
   _Atomic(uint64_t) lastWMEvent;

@@ -45,7 +45,6 @@ typedef struct TextureBuffer
   GLuint                tex[EGL_TEX_BUFFER_MAX];
   EGL_TexBuffer         buf[EGL_TEX_BUFFER_MAX];
   EGL_TexBufferDamage   damage[EGL_TEX_BUFFER_MAX];
-  int                   bufFree;
   GLsync                sync[EGL_TEX_BUFFER_MAX];
   LG_RendererFrameToken slotToken[EGL_TEX_BUFFER_MAX];
   LG_Lock               copyLock;

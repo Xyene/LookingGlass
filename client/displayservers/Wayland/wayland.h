@@ -81,7 +81,6 @@ struct WaylandOutput
   struct WaylandScale scale;
   int32_t scaleInt;
   int32_t logicalWidth;
-  int32_t logicalHeight;
   int32_t modeWidth;
   int32_t modeHeight;
   int32_t modeRefresh;
@@ -204,7 +203,6 @@ struct WaylandDSState
   struct zwp_locked_pointer_v1 * lockedPointer;
   struct wp_pointer_warp_v1 * pointerWarpper;
   bool captureRequested;
-  bool showPointer;
   uint32_t pointerEnterSerial;
 
   struct zwp_idle_inhibit_manager_v1 * idleInhibitManager;

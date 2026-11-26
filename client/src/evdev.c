@@ -201,7 +201,6 @@ struct EvdevState
   EvdevOutput               output[EVDEV_QUEUE_SIZE];
   unsigned int              outputHead;
   unsigned int              outputCount;
-  unsigned int              outputOverflows;
 
   bool                      dispatchKeys[KEY_MAX];
   uint32_t                  dispatchButtons;
@@ -631,7 +630,6 @@ static bool evdev_queueOutput(const EvdevOutput * output)
       state.output[0].type = EVDEV_OUTPUT_RESET;
       state.output[0].barrier.lanes = EVDEV_GRAB_MASK;
     }
-    ++state.outputOverflows;
     overflow = true;
   }
   else
