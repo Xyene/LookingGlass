@@ -1,5 +1,26 @@
 cmake_minimum_required(VERSION 3.10)
 
+add_executable(cpuinfo-tests cpuinfo_test.c)
+target_link_libraries(cpuinfo-tests
+  ${EXE_FLAGS}
+  lg_common
+)
+set(CPUINFO_CASES
+  cache
+  concurrent
+  no-xsave
+  no-osxsave
+  no-avx
+  xmm-only
+  ymm-only
+  no-state
+  avx-only
+)
+foreach(name IN LISTS CPUINFO_CASES)
+  add_test(NAME cpuinfo-${name} COMMAND cpuinfo-tests ${name})
+  set_tests_properties(cpuinfo-${name} PROPERTIES TIMEOUT 10)
+endforeach()
+
 add_executable(font-tests
   font_test.c
   ../src/font.c

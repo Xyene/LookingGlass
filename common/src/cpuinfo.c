@@ -21,6 +21,10 @@
 #include "common/cpuinfo.h"
 #include "common/debug.h"
 #include "common/util.h"
+#include "common/locking.h"
+
+#include <cpuid.h>
+#include <immintrin.h>
 
 void cpuInfo_log(void)
 {
@@ -39,26 +43,19 @@ void cpuInfo_log(void)
   DEBUG_INFO("CPU: %d sockets, %d cores, %d threads", sockets, cores, procs);
 }
 
-const CPUInfoFeatures * cpuInfo_getFeatures(void)
+__attribute__((target("xsave")))
+static uint64_t cpuInfo_getXCR0(void)
 {
-  static bool initialized = false;
-  static CPUInfoFeatures features;
+  return _xgetbv(0);
+}
 
-  if (likely(initialized))
-    return &features;
-
-  int cpuid[4] = {0};
+static CPUInfoFeatures cpuInfo_detectFeatures(void)
+{
+  CPUInfoFeatures features = {0};
+  unsigned int cpuid[4];
 
   // leaf1
-  asm volatile
-  (
-    "cpuid;"
-    : "=a" (cpuid[0]),
-      "=b" (cpuid[1]),
-      "=c" (cpuid[2]),
-      "=d" (cpuid[3])
-    : "a" (1)
-  );
+  __cpuid_count(1, 0, cpuid[0], cpuid[1], cpuid[2], cpuid[3]);
 
   features.sse     = cpuid[3] & (1 << 25);
   features.sse2    = cpuid[3] & (1 << 26);
@@ -74,37 +71,38 @@ const CPUInfoFeatures * cpuInfo_getFeatures(void)
   features.avx     = cpuid[2] & (1 << 28);
 
   // leaf7
-  asm volatile
-  (
-    "cpuid;"
-    : "=a" (cpuid[0]),
-      "=b" (cpuid[1]),
-      "=c" (cpuid[2]),
-      "=d" (cpuid[3])
-    : "a" (7), "c" (0)
-  );
+  __cpuid_count(7, 0, cpuid[0], cpuid[1], cpuid[2], cpuid[3]);
 
   features.avx2 = cpuid[1] & (1 << 5);
   features.bmi1 = cpuid[2] & (1 << 3);
   features.bmi2 = cpuid[2] & (1 << 8);
 
-  if (features.osxsave && features.avx)
+  // Both XMM and YMM state must be enabled by the OS before using AVX.
+  if (!features.xsave || !features.osxsave || !features.avx ||
+      (cpuInfo_getXCR0() & 0x6) != 0x6)
   {
-    int xgetbv = 0;
-    asm volatile
-    (
-      "xgetbv;"
-      : "=a" (xgetbv)
-      : "c" (0)
-      : "edx"
-    );
-
-    if (!(xgetbv & 0x6))
-    {
-      features.avx  = false;
-      features.avx2 = false;
-    }
+    features.avx  = false;
+    features.avx2 = false;
   }
 
+  return features;
+}
+
+const CPUInfoFeatures * cpuInfo_getFeatures(void)
+{
+  static atomic_bool initialized = false;
+  static LG_Lock lock = ATOMIC_FLAG_INIT;
+  static CPUInfoFeatures features;
+
+  if (likely(atomic_load_explicit(&initialized, memory_order_acquire)))
+    return &features;
+
+  LG_LOCK(lock);
+  if (!atomic_load_explicit(&initialized, memory_order_relaxed))
+  {
+    features = cpuInfo_detectFeatures();
+    atomic_store_explicit(&initialized, true, memory_order_release);
+  }
+  LG_UNLOCK(lock);
   return &features;
-};
+}
